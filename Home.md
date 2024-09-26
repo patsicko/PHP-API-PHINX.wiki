@@ -27,7 +27,11 @@ This guide covers the steps required to set up Phinx, a PHP database migration t
     sudo /opt/lampp/lampp start
     ```
 5. go to applet/download then download xampp panel menu
-  navigate to manage then add. The launcher will be pinned to taskbar
+
+  navigate to manage then add.  
+ 
+ The launcher will be pinned to taskbar
+
 ## Step 2: Install PHP and Composer
 1. Check PHP version:
     ```bash
