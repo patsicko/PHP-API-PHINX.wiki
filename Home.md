@@ -164,3 +164,32 @@ To apply the migrations and create the tables in your MySQL database:
 ```
 vendor/bin/phinx migrate
 ```
+## How to ReverseMigrations
+Migrations can be reversed by being run down. This is the reverse of migrating up.
+ The table previously created will be dropped, columns added will be removed, 
+and the database will be returned to its initial pre-migration state.
+```
+./vendor/bin/phinx rollback
+```
+## How to Check Migration Status
+As your application size increases, it is expected that your database migrations will increase. 
+Due to this, at some point, you may wish to check the status of your migrations, to know which have been run, and which have not.
+
+```
+./vendor/bin/phinx status
+```
+## How to Drop a Table
+You can easily use the drop method, followed by the save method to persist the change, on the Table object.
+
+```
+this->table('posts')->drop()->save();
+```
+## How to Rename a Table
+
+```
+table = $this->table('posts');
+
+table->rename('articles')
+    ->update();
+```
+
