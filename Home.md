@@ -152,10 +152,10 @@ final class CreateAssetsTable extends AbstractMigration
             ->create();
     }
 }
-
+```
 ## Step 7: Run Migrations
 To apply the migrations and create the tables in your MySQL database:
 
-
+```
 vendor/bin/phinx migrate
 ```
