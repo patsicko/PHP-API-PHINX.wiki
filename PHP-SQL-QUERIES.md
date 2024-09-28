@@ -12,7 +12,7 @@ $stmt->execute();
 $stmt->close();
 ```
 3. Select Data
-### Select All Records:
+- Select All Records:
 
 ```
 $stmt = $conn->prepare("SELECT * FROM users");
@@ -23,7 +23,7 @@ while ($row = $result->fetch_assoc()) {
 }
 $stmt->close();
 ```
-### Select with a WHERE Clause:
+- Select with a WHERE Clause:
 
 ```
 $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
@@ -75,7 +75,7 @@ if ($row[0]) {
 $stmt->close();
 ```
 8. Prepared Statements with Multiple Parameters
-### Inserting Multiple Rows:
+- Inserting Multiple Rows:
 
 ```
 $stmt = $conn->prepare("INSERT INTO users (name, email) VALUES (?, ?)");
@@ -139,7 +139,7 @@ $stmt->execute();
 $result = $stmt->get_result();
 $stmt->close();
 ```
-### Summary of Query Types
+Summary of Query Types
 - Insert: Adding new records.
 - Select: Retrieving data with and without conditions.
 - Update: Modifying existing records.
@@ -149,7 +149,7 @@ $stmt->close();
 - Transactions: Grouping multiple operations.
 - Join Queries: Combining rows from two or more tables.
 - Pattern Matching: Searching for records based on a pattern.
-### Best Practices
+Best Practices
 - Always use prepared statements to prevent SQL injection.
 - Validate and sanitize user inputs before binding them to your SQL statements.
 - Close prepared statements with $stmt->close() to free resources.
