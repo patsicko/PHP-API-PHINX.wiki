@@ -11,7 +11,7 @@ $stmt->bind_param("ss", $name, $email);
 $stmt->execute();
 $stmt->close();
 ```
-## 3. Select Data
+3. Select Data
 ### Select All Records:
 
 ```
@@ -35,7 +35,7 @@ while ($row = $result->fetch_assoc()) {
 }
 $stmt->close();
 ```
-## 4. Update Data
+4. Update Data
 
 ```
 $stmt = $conn->prepare("UPDATE users SET name = ? WHERE email = ?");
@@ -43,7 +43,7 @@ $stmt->bind_param("ss", $name, $email);
 $stmt->execute();
 $stmt->close();
 ```
-## 5. Delete Data
+5. Delete Data
 
 ```
 $stmt = $conn->prepare("DELETE FROM users WHERE email = ?");
@@ -51,7 +51,7 @@ $stmt->bind_param("s", $email);
 $stmt->execute();
 $stmt->close();
 ```
-## 6. Count Records
+6. Count Records
 
 ```
 $stmt = $conn->prepare("SELECT COUNT(*) as total FROM users");
@@ -61,7 +61,7 @@ $row = $result->fetch_assoc();
 echo $row['total'];
 $stmt->close();
 ```
-## 7. Check for Existence
+7. Check for Existence
 
 ```
 $stmt = $conn->prepare("SELECT EXISTS(SELECT 1 FROM users WHERE email = ?)");
@@ -74,7 +74,7 @@ if ($row[0]) {
 }
 $stmt->close();
 ```
-## 8. Prepared Statements with Multiple Parameters
+8. Prepared Statements with Multiple Parameters
 ### Inserting Multiple Rows:
 
 ```
@@ -85,7 +85,7 @@ foreach ($users as $user) {
 }
 $stmt->close();
 ```
-## 9. Using Transactions
+9. Using Transactions
 ```
 $conn->begin_transaction();
 try {
@@ -104,7 +104,7 @@ try {
 $stmt1->close();
 $stmt2->close();
 ```
-## 10. Prepared Statements with JOIN Queries
+10. Prepared Statements with JOIN Queries
 
 ```
 $stmt = $conn->prepare("SELECT users.name, orders.amount FROM users JOIN orders ON users.id = orders.user_id WHERE users.email = ?");
@@ -116,7 +116,7 @@ while ($row = $result->fetch_assoc()) {
 }
 $stmt->close();
 ```
-## 11. Using LIKE for Pattern Matching
+11. Using LIKE for Pattern Matching
 ```
 $stmt = $conn->prepare("SELECT * FROM users WHERE name LIKE ?");
 $search = "%John%"; // Search for names containing "John"
@@ -128,7 +128,7 @@ while ($row = $result->fetch_assoc()) {
 }
 $stmt->close();
 ```
-## 12. Handling Errors
+12. Handling Errors
 ```
 $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
 if (!$stmt) {
