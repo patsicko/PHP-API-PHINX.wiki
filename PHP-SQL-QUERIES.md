@@ -1,9 +1,9 @@
 ## A comprehensive list of common database queries you can perform using prepared statements in PHP:
-## 1. Connect to Database
+1. Connect to Database
 ```
 $conn = new mysqli($servername, $username, $password, $database);
 ```
-### 2. Insert Data
+2. Insert Data
 
 ```
 $stmt = $conn->prepare("INSERT INTO users (name, email) VALUES (?, ?)");
